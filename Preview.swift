@@ -9,6 +9,7 @@ import SwiftUI
         else { fatalError("Image") }
         try! data.write(to: URL(fileURLWithPath: name))
     }
+    save(Sky(), "sky.png", 3)
     let store = Store(preview: true)
     let time = beijing.date(
         from: DateComponents(year: 2026, month: 12, day: 22, hour: 15, minute: 12, second: 36))!

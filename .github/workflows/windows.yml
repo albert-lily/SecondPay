@@ -1,0 +1,28 @@
+name: Windows build
+on:
+  push:
+    paths:
+      - 'windows/**'
+      - '.github/workflows/windows.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile, test and launch SecondPay
+        shell: pwsh
+        run: ./windows/build.ps1 -Test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SecondPay-Windows
+          path: |
+            windows/build/SecondPay-Windows.zip
+            windows/build/widget.png
+            windows/build/settings.png
+          if-no-files-found: error

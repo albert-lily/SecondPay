@@ -5,8 +5,8 @@
 <key>CFBundleDisplayName</key><string>秒薪</string>
 <key>CFBundleExecutable</key><string>SecondPay</string>
 <key>CFBundleIdentifier</key><string>local.codex.SecondPayDesk</string>
-<key>CFBundleVersion</key><string>2</string>
-<key>CFBundleShortVersionString</key><string>1.1</string>
+<key>CFBundleVersion</key><string>3</string>
+<key>CFBundleShortVersionString</key><string>1.2</string>
 <key>CFBundleIconFile</key><string>Pay.icns</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
