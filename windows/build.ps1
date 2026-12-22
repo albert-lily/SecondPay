@@ -8,10 +8,10 @@ $options = @('/nologo', '/optimize+', '/codepage:65001', '/platform:anycpu',
     '/win32manifest:app.manifest', '/win32icon:SecondPay.ico', '/resource:sky.png,sky.png',
     '/r:System.dll', '/r:System.Core.dll', '/r:System.Drawing.dll', '/r:System.Windows.Forms.dll',
     '/r:System.Xml.dll', 'Engine.cs', 'Main.cs', 'Widget.cs', 'Settings.cs')
-& $csc @options /target:winexe /out:build\SecondPay.exe
+& $csc /target:winexe /out:build\SecondPay.exe @options
 if ($LASTEXITCODE) { throw 'Compile failed' }
 if ($Test) {
-    & $csc @options /target:exe /define:TEST /out:build\Tests.exe Tests.cs
+    & $csc /target:exe /define:TEST /out:build\Tests.exe @options Tests.cs
     if ($LASTEXITCODE) { throw 'Test compile failed' }
     & .\build\Tests.exe
     if ($LASTEXITCODE) { throw 'Tests failed' }
